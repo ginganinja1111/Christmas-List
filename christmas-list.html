@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Christmas List</title>
+<meta name="claude:search" content="A Christmas wish list page under a night sky with falling snow. Each gift is a card with a picture and a button that opens the store link. Made to be easy to read on a phone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --sky-top: #060b1f;
+  --sky-bottom: #1b2a5c;
+  --card: rgba(14, 22, 52, 0.72);
+  --card-edge: rgba(190, 210, 255, 0.22);
+  --text: #f2f6ff;
+  --muted: #a9b8e0;
+  --gold: #ffd65c;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%) fixed;
+  color: var(--text);
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+/* Stars */
+.stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 8%, #fff, transparent),
+    radial-gradient(2px 2px at 44% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 61% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 28%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 8% 46%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 52%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 72% 58%, #fff, transparent),
+    radial-gradient(1px 1px at 94% 44%, #fff, transparent),
+    radial-gradient(1px 1px at 20% 78%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 66% 84%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 90%, #fff, transparent);
+  opacity: 0.85;
+}
+.moon {
+  position: fixed; top: 6%; right: 8%; width: 64px; height: 64px; border-radius: 50%;
+  background: #fff7d6; box-shadow: 0 0 40px 12px rgba(255, 247, 214, 0.35);
+  pointer-events: none; z-index: 0;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 56px 18px 64px; }
+header { text-align: center; margin-bottom: 36px; }
+h1 {
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(2.6rem, 11vw, 4.5rem);
+  margin: 0 0 8px;
+  color: var(--gold);
+  text-shadow: 0 2px 18px rgba(255, 214, 92, 0.35);
+  line-height: 1.05;
+}
+header p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.gift {
+  display: flex; flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.pic {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #24376f, #3b2a66);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.info h2 { margin: 0; font-size: 1.1rem; }
+.info p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.btn {
+  margin-top: auto; padding-top: 6px;
+}
+.btn a {
+  display: block; text-align: center;
+  background: var(--gold); color: #1a2147; font-weight: 700; text-decoration: none;
+  padding: 12px 14px; border-radius: 12px;
+}
+.btn a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+section { margin-bottom: 34px; }
+.group { font-family: "Mountains of Christmas", Georgia, serif; font-size: 2rem; color: var(--gold); margin: 0 0 14px; }
+footer { text-align: center; margin-top: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="moon"></div>
+<canvas id="snow"></canvas>
+
+<main>
+  <header>
+    <h1>My Christmas List</h1>
+    <p>Tap a picture or the button to see each gift.</p>
+  </header>
+
+  <!-- To add a gift: copy one whole <article> block, paste it inside a group, and change the text and links. -->
+  <section>
+    <h2 class="group">Amazon</h2>
+    <div class="grid">
+    <article class="gift">
+      <a class="pic" href="https://www.amazon.com/hz/wishlist/ls/321ZWKIBZTIYL?ref_=wl_share" target="_blank" rel="noopener">📦</a>
+      <div class="info">
+        <h2>My Amazon wish list</h2>
+        <p>Lots of ideas in one place</p>
+        <div class="btn"><a href="https://www.amazon.com/hz/wishlist/ls/321ZWKIBZTIYL?ref_=wl_share" target="_blank" rel="noopener">Open wish list</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="group">Vans</h2>
+    <div class="grid">
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/clothing-00082/check-5-baggy-denim-pants-VN000PQHCDX?size=28x30" target="_blank" rel="noopener">👖</a>
+      <div class="info">
+        <h2>Check-5 Baggy Denim Pants</h2>
+        <p>Size 28x30</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/clothing-00082/check-5-baggy-denim-pants-VN000PQHCDX?size=28x30" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/mens/clothing/pants-5585/stretch-logo-straight-leg-pant-VN0014DQ02F?size=Small" target="_blank" rel="noopener">👖</a>
+      <div class="info">
+        <h2>Stretch Logo Straight Leg Pant</h2>
+        <p>Size Small</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/mens/clothing/pants-5585/stretch-logo-straight-leg-pant-VN0014DQ02F?size=Small" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/mens-0001/phil-check-rugby-ls-VN000VHTBA5?size=Small" target="_blank" rel="noopener">👕</a>
+      <div class="info">
+        <h2>Phil Check Rugby Long Sleeve</h2>
+        <p>Size Small</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/mens-0001/phil-check-rugby-ls-VN000VHTBA5?size=Small" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/mens/clothing/shirts-5810/vans-x-atiba-cargo-pant-VN000ZYEBLK?size=28+Inch" target="_blank" rel="noopener">👖</a>
+      <div class="info">
+        <h2>Vans x Atiba Cargo Pant</h2>
+        <p>Size 28 inch</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/mens/clothing/shirts-5810/vans-x-atiba-cargo-pant-VN000ZYEBLK?size=28+Inch" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/skate/shoes-5225/skate-rowan-z3-VN000V749DH?size=7.5+Men+=+9.0+Women" target="_blank" rel="noopener">👟</a>
+      <div class="info">
+        <h2>Skate Rowan Z3</h2>
+        <p>Size 7.5 men's (9.0 women's)</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/skate/shoes-5225/skate-rowan-z3-VN000V749DH?size=7.5+Men+=+9.0+Women" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/mens/clothing/hoodies-and-jackets-1204/legacy-thermal-full-zip-VN0014DETD8?size=Small" target="_blank" rel="noopener">🧥</a>
+      <div class="info">
+        <h2>Legacy Thermal Full Zip</h2>
+        <p>Size Small</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/mens/clothing/hoodies-and-jackets-1204/legacy-thermal-full-zip-VN0014DETD8?size=Small" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/mens/clothing/hoodies-and-jackets-1204/waffle-shop-throwback-crewneck-VN0014N4GRY?size=Small" target="_blank" rel="noopener">🧥</a>
+      <div class="info">
+        <h2>Waffle Shop Throwback Crewneck</h2>
+        <p>Size Small</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/mens/clothing/hoodies-and-jackets-1204/waffle-shop-throwback-crewneck-VN0014N4GRY?size=Small" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/mens/clothing/hoodies-and-jackets-1204/waffle-shop-throwback-full-zip-VN0014MYBLK?size=Small" target="_blank" rel="noopener">🧥</a>
+      <div class="info">
+        <h2>Waffle Shop Throwback Full Zip</h2>
+        <p>Size Small</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/mens/clothing/hoodies-and-jackets-1204/waffle-shop-throwback-full-zip-VN0014MYBLK?size=Small" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    <article class="gift">
+      <a class="pic" href="https://www.vans.com/en-us/p/clothing-00082/retro-sport-panel-ls-VN000XFSBLK?size=Small" target="_blank" rel="noopener">👕</a>
+      <div class="info">
+        <h2>Retro Sport Panel Long Sleeve</h2>
+        <p>Size Small</p>
+        <div class="btn"><a href="https://www.vans.com/en-us/p/clothing-00082/retro-sport-panel-ls-VN000XFSBLK?size=Small" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="group">UGG</h2>
+    <div class="grid">
+    <article class="gift">
+      <a class="pic" href="https://www.ugg.com/men-slippers/tasman-ii/1174671.html" target="_blank" rel="noopener">🥿</a>
+      <div class="info">
+        <h2>Tasman II Slippers</h2>
+        <p>Men's slipper</p>
+        <div class="btn"><a href="https://www.ugg.com/men-slippers/tasman-ii/1174671.html" target="_blank" rel="noopener">View gift</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+  <footer>Merry Christmas! 🎄</footer>
+</main>
+
+<!-- Snowfall (JavaScript). You don't need to edit this part. -->
+<script>
+(function () {
+  var canvas = document.getElementById('snow');
+  var ctx = canvas.getContext('2d');
+  var flakes = [];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function make() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.6 + 0.8,
+      speed: Math.random() * 0.9 + 0.4,
+      drift: Math.random() * 0.6 - 0.3,
+      phase: Math.random() * Math.PI * 2
+    };
+  }
+  function init() {
+    resize();
+    var count = Math.min(140, Math.floor(canvas.width / 7));
+    flakes = [];
+    for (var i = 0; i < count; i++) flakes.push(make());
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (!reduce) {
+        f.phase += 0.01;
+        f.y += f.speed;
+        f.x += f.drift + Math.sin(f.phase) * 0.4;
+        if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+        if (f.x > canvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = canvas.width + 5;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', init);
+  init();
+  draw();
+})();
+</script>
+</body>
+</html>
